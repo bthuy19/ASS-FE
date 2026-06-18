@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REAL ESTATE PROJECT MANAGEMENT</title>
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2.main-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        h5.section-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .form-group label {
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .error-msg {
+            color: red;
+            font-size: 0.85em;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .bordered-section {
+            border: 1px solid #ced4da;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .table th {
+            font-size: 0.9em;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .table td {
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .btn-save {
+            background-color: #f8f9fa;
+            border: 1px solid #ced4da;
+            padding: 5px 15px;
+        }
+
+        .btn-save:hover {
+            background-color: #e2e6ea;
+        }
+    </style>
+</head>s
+
+<body>
+    <h2 class="main-title">REAL ESTATE PROJECT MANAGEMENT</h2>
+
+    <div class="row">
+        <!-- 1. Project Information -->
+        <div class="col-md-8">
+            <h5 class="section-title">1. Project Information</h5>
+            <form id="projectForm">
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label>Project Name</label>
+                        <input type="text" class="form-control form-control-sm" id="projectName"
+                            placeholder="Enter Project Name">
+                        <div class="error-msg" id="errProjectName">Cannot be empty, alphabets and spaces only, max 50
+                            chars.</div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>Construction Date</label>
+                        <input type="date" class="form-control form-control-sm" id="constructionDate">
+                        <div class="error-msg" id="errConstructionDate">Cannot be empty.</div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>Completion Date</label>
+                        <input type="date" class="form-control form-control-sm" id="completionDate">
+                        <div class="error-msg" id="errCompletionDate">Cannot be empty. Must be >= 2 years after
+                            Construction Date.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label>Investor</label>
+                        <input type="text" class="form-control form-control-sm" id="investor"
+                            placeholder="Enter Investor">
+                        <div class="error-msg" id="errInvestor">Cannot be empty, alphabets and spaces only, max 50
+                            chars.</div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>Construction Area (m²)</label>
+                        <input type="text" class="form-control form-control-sm" id="constructionArea"
+                            placeholder="Enter Construction Area">
+                        <div class="error-msg" id="errConstructionArea">Cannot be empty, integer, > 10,000 and <
+                                100,000.</div>
+                        </div>
+                        <div class="col-md-3 form-group">
+                            <label>Sale Price (m²)</label>
+                            <input type="text" class="form-control form-control-sm" id="salePrice"
+                                placeholder="Enter Sale Price">
+                            <div class="error-msg" id="errSalePrice">Cannot be empty, integer, > 5M and <= 50M.</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Project Construction Address</label>
+                                <input type="text" class="form-control form-control-sm" id="projectAddress"
+                                    placeholder="Enter Project Construction Address">
+                                <div class="error-msg" id="errProjectAddress">Cannot be empty, alphabets and spaces
+                                    only, max 50 chars.</div>
+                            </div>
+                            <div class="col-md-3 form-group">
+                                <label>Number of Floors</label>
+                                <input type="text" class="form-control form-control-sm" id="numFloors"
+                                    placeholder="Enter Number of Floors">
+                                <div class="error-msg" id="errNumFloors">Cannot be empty, integer, > 5 and < 10.</div>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>Project Status</label>
+                                    <select class="form-control form-control-sm" id="projectStatus">
+                                        <option value="">Select Status</option>
+                                        <option value="Planning">Planning</option>
+                                        <option value="Under Construction">Under Construction</option>
+                                        <option value="Completed">Completed</option>
+                                    </select>
+                                    <div class="error-msg" id="errProjectStatus">Must select an option other than the
+                                        first.</div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-save" id="btnSave">Save Project Information</button>
+            </form>
+        </div>
+
+        <!-- 2. Real Estate Type of Project -->
+        <div class="col-md-4">
+            <h5 class="section-title">2. Real Estate Type of Project</h5>
+            <div class="form-group" style="margin-bottom: 25px;">
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="realEstateType" id="typeSocial"
+                        value="Social Housing">
+                    <label class="form-check-label" for="typeSocial">Social Housing</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="realEstateType" id="typeLowIncome"
+                        value="Low-Income Apartments">
+                    <label class="form-check-label" for="typeLowIncome">Low-Income Apartments</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="realEstateType" id="typeLuxury"
+                        value="Luxury Apartments">
+                    <label class="form-check-label" for="typeLuxury">Luxury Apartments</label>
+                </div>
+                <div class="error-msg" id="errRealEstateType">Please select a real estate type.</div>
+            </div>
+
+            <div class="bordered-section">
+                <label style="font-size: 0.9em; margin-bottom: 5px; display: block;">Number of Years Allowed for
+                    Transfer</label>
+                <input type="text" class="form-control form-control-sm bg-light" id="yearsAllowed" disabled>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px;"></div>
+
+    <!-- 3. Project List -->
+    <div class="row align-items-center mb-2">
+        <div class="col-md-6">
+            <h5 class="section-title mb-0">3. Project List</h5>
+        </div>
+        <div class="col-md-6 text-right">
+            <label class="mr-2 mb-0" style="font-size:0.9em; vertical-align: middle;">Select Real Estate Type</label>
+            <select class="form-control form-control-sm d-inline-block w-auto" id="filterType"
+                style="vertical-align: middle;">
+                <option value="All">Select All</option>
+                <option value="Social Housing">Social Housing</option>
+                <option value="Low-Income Apartments">Low-Income Apartments</option>
+                <option value="Luxury Apartments">Luxury Apartments</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover" id="projectTable">
+            <thead class="thead-light">
+                <tr>
+                    <th>#</th>
+                    <th>Project Name</th>
+                    <th>Construction Date</th>
+                    <th>Completion Date</th>
+                    <th>Area m²</th>
+                    <th>Real Estate Type</th>
+                    <th>Status</th>
+                    <th>Sale Price / m²</th>
+                    <th>Years</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr id="emptyRow">
+                    <td colspan="10" class="text-center">No project information.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal for Detailed Information -->
+    <div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Project Detailed Information</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="detailModalBody">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery and Bootstrap JS -->
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Đảm bảo mã JavaScript chỉ chạy khi toàn bộ tài liệu HTML đã được tải xong
+        $(document).ready(function () {
+            // Biến đếm số lượng dự án để tạo số thứ tự (ID) trong bảng
+            let projectCount = 0;
+
+            // a. Xử lý khi người dùng chọn "Loại hình bất động sản" (Radio Button)
+            $('input[name="realEstateType"]').change(function () {
+                let type = $(this).val(); // Lấy giá trị của loại hình vừa chọn
+                let years = 0;
+                // Gán số năm được phép chuyển nhượng dựa theo loại hình
+                if (type === 'Social Housing') years = 5; // Nhà ở xã hội: 5 năm
+                else if (type === 'Low-Income Apartments') years = 10; // Chung cư thu nhập thấp: 10 năm
+                else if (type === 'Luxury Apartments') years = 2; // Chung cư cao cấp: 2 năm
+
+                // Hiển thị số năm vào ô input "Number of Years Allowed for Transfer"
+                $('#yearsAllowed').val(years);
+                // Ẩn thông báo lỗi chưa chọn loại hình (nếu đang hiển thị)
+                $('#errRealEstateType').hide();
+            });
+
+            // b. Xử lý sự kiện khi bấm nút "Lưu thông tin dự án"
+            $('#btnSave').click(function () {
+                let isValid = true; // Biến cờ (flag) để kiểm tra toàn bộ form có hợp lệ hay không
+
+                // Ẩn tất cả các thông báo lỗi trước khi kiểm tra lại
+                $('.error-msg').hide();
+
+                // Lấy giá trị từ các ô input và xóa khoảng trắng thừa ở 2 đầu (.trim())
+                let pName = $('#projectName').val().trim();
+                let investor = $('#investor').val().trim();
+                let address = $('#projectAddress').val().trim();
+
+                // Biểu thức chính quy: Chỉ cho phép chữ cái và khoảng trắng
+                let nameRegex = /^[a-zA-Z\s]+$/;
+
+                // Kiểm tra Tên dự án: không được rỗng, chỉ chứa chữ/khoảng trắng, tối đa 50 ký tự
+                if (pName === '' || !nameRegex.test(pName) || pName.length > 50) {
+                    $('#errProjectName').show();
+                    isValid = false;
+                }
+                // Kiểm tra Chủ đầu tư tương tự Tên dự án
+                if (investor === '' || !nameRegex.test(investor) || investor.length > 50) {
+                    $('#errInvestor').show();
+                    isValid = false;
+                }
+                // Kiểm tra Địa chỉ xây dựng tương tự Tên dự án
+                if (address === '' || !nameRegex.test(address) || address.length > 50) {
+                    $('#errProjectAddress').show();
+                    isValid = false;
+                }
+
+                let conDateStr = $('#constructionDate').val(); // Ngày khởi công
+                let compDateStr = $('#completionDate').val(); // Ngày hoàn thành
+
+                // Kiểm tra Ngày khởi công không được để trống
+                if (conDateStr === '') {
+                    $('#errConstructionDate').show();
+                    isValid = false;
+                }
+                // Kiểm tra Ngày hoàn thành không được để trống
+                if (compDateStr === '') {
+                    $('#errCompletionDate').text('Cannot be empty.').show();
+                    isValid = false;
+                }
+
+                // Nếu cả 2 ngày đều đã được nhập, bắt đầu kiểm tra logic thời gian
+                if (conDateStr !== '' && compDateStr !== '') {
+                    let dCon = new Date(conDateStr);
+                    let dComp = new Date(compDateStr);
+
+                    // Tạo một bản sao của ngày khởi công và cộng thêm 2 năm
+                    let tempDate = new Date(dCon);
+                    tempDate.setFullYear(tempDate.getFullYear() + 2);
+
+                    // Nếu ngày hoàn thành nhỏ hơn (ngày khởi công + 2 năm) -> báo lỗi
+                    if (dComp < tempDate) {
+                        $('#errCompletionDate').text('Completion Date must be at least 2 years after Construction Date.').show();
+                        isValid = false;
+                    }
+                }
+
+                // Kiểm tra Diện tích: không rỗng, là số nguyên, từ 10.001 đến 99.999 m²
+                let area = $('#constructionArea').val().trim();
+                if (area === '' || !/^\d+$/.test(area) || Number(area) <= 10000 || Number(area) >= 100000) {
+                    $('#errConstructionArea').show();
+                    isValid = false;
+                }
+
+                // Kiểm tra Giá bán: không rỗng, là số nguyên, lớn hơn 5 triệu và nhỏ hơn hoặc bằng 50 triệu
+                let price = $('#salePrice').val().trim();
+                if (price === '' || !/^\d+$/.test(price) || Number(price) <= 5000000 || Number(price) > 50000000) {
+                    $('#errSalePrice').show();
+                    isValid = false;
+                }
+
+                // Kiểm tra Số tầng: không rỗng, là số nguyên, lớn hơn 5 và nhỏ hơn 10 (từ 6 đến 9)
+                let floors = $('#numFloors').val().trim();
+                if (floors === '' || !/^\d+$/.test(floors) || Number(floors) <= 5 || Number(floors) >= 10) {
+                    $('#errNumFloors').show();
+                    isValid = false;
+                }
+
+                // Kiểm tra Trạng thái dự án phải được chọn từ SelectBox
+                let status = $('#projectStatus').val();
+                if (status === '') {
+                    $('#errProjectStatus').show();
+                    isValid = false;
+                }
+
+                // Kiểm tra xem đã chọn Loại hình bất động sản chưa
+                let type = $('input[name="realEstateType"]:checked').val();
+                if (!type) {
+                    $('#errRealEstateType').show();
+                    isValid = false;
+                }
+
+                // Nếu TẤT CẢ dữ liệu đều hợp lệ (isValid vẫn là true)
+                if (isValid) {
+                    projectCount++; // Tăng số thứ tự dự án lên 1
+                    $('#emptyRow').hide(); // Ẩn dòng "No project information" trong bảng
+
+                    // Định dạng số (thêm dấu phẩy phân cách hàng nghìn cho dễ nhìn, VD: 1,000,000)
+                    let formattedArea = Number(area).toLocaleString('en-US');
+                    let formattedPrice = Number(price).toLocaleString('en-US');
+
+                    // Định dạng lại ngày tháng từ định dạng hệ thống (yyyy-mm-dd) sang dd/mm/yyyy
+                    let formattedConDate = conDateStr;
+                    let formattedCompDate = compDateStr;
+                    if (conDateStr.includes('-')) {
+                        let cParts = conDateStr.split('-');
+                        formattedConDate = cParts[2] + '/' + cParts[1] + '/' + cParts[0];
+                    }
+                    if (compDateStr.includes('-')) {
+                        let cmParts = compDateStr.split('-');
+                        formattedCompDate = cmParts[2] + '/' + cmParts[1] + '/' + cmParts[0];
+                    }
+
+                    let yearsAllowed = $('#yearsAllowed').val(); // Lấy số năm chuyển nhượng
+
+                    // Tạo mã HTML cho một hàng (row) mới chứa thông tin dự án để chèn vào bảng
+                    let newRow = `<tr class="project-row" data-type="${type}">
+                        <td class="row-index">${projectCount}</td>
+                        <td>${pName}</td>
+                        <td>${formattedConDate}</td>
+                        <td>${formattedCompDate}</td>
+                        <td>${formattedArea}</td>
+                        <td>${type}</td>
+                        <td>${status}</td>
+                        <td>${formattedPrice}</td>
+                        <td>${yearsAllowed}</td>
+                        <td>
+                            <button class="btn btn-sm btn-info btn-detail mb-1">Detailed Information</button>
+                            <button class="btn btn-sm btn-danger btn-delete mb-1">Delete</button>
+                        </td>
+                    </tr>`;
+
+                    // Biến chuỗi HTML trên thành một đối tượng jQuery
+                    let $row = $(newRow);
+
+                    // LƯU TRỮ DỮ LIỆU: Lưu toàn bộ thông tin chi tiết vào đối tượng hàng này. 
+                    // Dữ liệu này sẽ được dùng khi người dùng bấm nút "Detailed Information".
+                    $row.data('projectInfo', {
+                        pName, investor, address, formattedConDate, formattedCompDate, formattedArea, type, status, formattedPrice, yearsAllowed, floors
+                    });
+
+                    // Chèn hàng mới vào phần thân (tbody) của bảng
+                    $('#projectTable tbody').append($row);
+
+                    // Áp dụng lại bộ lọc hiện hành xem hàng mới có thuộc diện đang hiển thị hay không
+                    applyFilter();
+
+                    // Các dòng code để reset form (hiện đang được comment lại)
+                    // $('#projectForm')[0].reset();
+                    // $('input[name="realEstateType"]').prop('checked', false);
+                    // $('#yearsAllowed').val('');
+                }
+            });
+
+            // c. Chức năng Lọc (Filter) bằng SelectBox "Select Real Estate Type"
+            $('#filterType').change(function () {
+                applyFilter(); // Gọi hàm lọc mỗi khi người dùng thay đổi lựa chọn
+            });
+
+            // Hàm thực hiện ẩn/hiện các hàng trong bảng dựa trên loại hình được chọn
+            function applyFilter() {
+                let filterType = $('#filterType').val(); // Lấy loại hình đang muốn lọc
+                let visibleCount = 0; // Biến đếm số lượng hàng được phép hiển thị
+
+                // Duyệt qua từng hàng trong bảng (có class là project-row)
+                $('.project-row').each(function () {
+                    // Nếu chọn "Select All" hoặc loại hình của hàng (lưu ở data-type) khớp với lựa chọn
+                    if (filterType === 'All' || $(this).data('type') === filterType) {
+                        $(this).show(); // Hiển thị hàng
+                        visibleCount++;
+                    } else {
+                        $(this).hide(); // Ẩn hàng
+                    }
+                });
+
+                // Nếu chưa có dự án nào (projectCount = 0) hoặc do bộ lọc làm ẩn hết các dự án (visibleCount = 0)
+                // Thì hiện lại dòng thông báo "No project information."
+                if (projectCount === 0 || visibleCount === 0) {
+                    $('#emptyRow').show();
+                } else {
+                    $('#emptyRow').hide();
+                }
+            }
+
+            // d. Chức năng Xóa dự án (Delete Button)
+            // Cú pháp $(document).on() giúp gán sự kiện click cho cả những nút "Delete" được tạo mới sau này
+            $(document).on('click', '.btn-delete', function () {
+                // Hiện hộp thoại (popup) xác nhận trước khi xóa
+                if (confirm('Are you sure you want to delete this project?')) {
+                    $(this).closest('tr').remove(); // Xóa thẻ <tr> (hàng) chứa nút Delete vừa bấm
+                    projectCount--; // Giảm tổng số lượng dự án xuống 1
+
+                    // Đánh lại số thứ tự (index) cho các hàng còn lại trong bảng
+                    let index = 1;
+                    $('.project-row').each(function () {
+                        $(this).find('.row-index').text(index); // Cập nhật ô chứa số thứ tự
+                        index++;
+                    });
+
+                    // Kiểm tra nếu không còn hàng dự án nào trong bảng, hiển thị lại dòng báo rỗng
+                    if ($('.project-row').length === 0) {
+                        $('#emptyRow').show();
+                        projectCount = 0;
+                    }
+
+                    // Áp dụng lại bộ lọc (nếu đang lọc) để đồng bộ giao diện
+                    applyFilter();
+                }
+            });
+
+            // e. Chức năng Xem Thông tin chi tiết (Detailed Information Button)
+            $(document).on('click', '.btn-detail', function () {
+                // Lấy thông tin dự án đã được cất giấu trong hàng lúc nãy bằng hàm .data('projectInfo')
+                let info = $(this).closest('tr').data('projectInfo');
+
+                // Tạo một đoạn mã HTML dạng bảng (table) để hiển thị chi tiết các trường thông tin
+                let html = `
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr><th style="width: 40%;">Project Name</th><td>${info.pName}</td></tr>
+                            <tr><th>Investor</th><td>${info.investor}</td></tr>
+                            <tr><th>Project Construction Address</th><td>${info.address}</td></tr>
+                            <tr><th>Construction Date</th><td>${info.formattedConDate}</td></tr>
+                            <tr><th>Completion Date</th><td>${info.formattedCompDate}</td></tr>
+                            <tr><th>Construction Area (m²)</th><td>${info.formattedArea}</td></tr>
+                            <tr><th>Number of Floors</th><td>${info.floors}</td></tr>
+                            <tr><th>Project Status</th><td>${info.status}</td></tr>
+                            <tr><th>Real Estate Type</th><td>${info.type}</td></tr>
+                            <tr><th>Sale Price / m²</th><td>${info.formattedPrice}</td></tr>
+                            <tr><th>Years Allowed for Transfer</th><td>${info.yearsAllowed}</td></tr>
+                        </tbody>
+                    </table>
+                `;
+
+                // Gắn nội dung HTML vừa tạo vào phần body của Modal (cửa sổ popup)
+                $('#detailModalBody').html(html);
+
+                // Kích hoạt (hiển thị) Modal lên màn hình
+                $('#detailModal').modal('show');
+            });
+        });
+    </script>
+</body>
+
+</html>
